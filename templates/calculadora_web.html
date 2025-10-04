@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Calculadora ISE (Web)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <style>
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .page-title {
+        font-size: 1.5rem;
+        margin: 8px 0 16px;
+      }
+      .grid-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .field label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+      .field input[type="text"] {
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        background: #fff;
+        color: #111827;
+        outline: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        .field input[type="text"] {
+          background: #0f172a;
+          color: #e5e7eb;
+          border-color: #334155;
+        }
+      }
+      .btn-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        background: #1f2e52;
+        color: #fff;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid currentColor;
+      }
+      .card {
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 16px;
+        background: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .card {
+          background: #0b1020;
+          border-color: #1f2937;
+        }
+      }
+      .muted {
+        opacity: 0.8;
+        font-size: 0.92rem;
+      }
+      .result-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .kv {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .alertas li {
+        margin: 4px 0;
+      }
+      .errors {
+        color: #b91c1c;
+        margin: 8px 0 0;
+      }
+      .btn-back {
+        text-decoration: none;
+        display: inline-block;
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a href="/" class="btn-back">&larr; Voltar para início</a>
+      <h1 class="page-title">Calculadora ISE (Web)</h1>
+      <p class="muted">
+        Preencha os valores mensais. Você pode usar vírgula ou ponto nos
+        decimais.
+      </p>
+
+      {% if erros and erros|length > 0 %}
+      <div class="card errors">
+        {% for e in erros %}
+        <div>• {{ e }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <form
+        method="post"
+        class="card"
+        action="{{ url_for('calculadora_web') }}"
+      >
+        <h3>Receita</h3>
+        <div class="grid-form">
+          <div class="field">
+            <label for="receita_media_bruta">Receita média bruta (R$) *</label>
+            <input
+              type="text"
+              id="receita_media_bruta"
+              name="receita_media_bruta"
+              value="{{ val.get('receita_media_bruta','') }}"
+              required
+            />
+          </div>
+        </div>
+
+        <h3 style="margin-top: 10px">Gastos básicos</h3>
+        <div class="grid-form">
+          <div class="field">
+            <label>Moradia</label
+            ><input
+              type="text"
+              name="custo_moradia"
+              value="{{ val.get('custo_moradia','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Alimentação</label
+            ><input
+              type="text"
+              name="custo_alimentacao"
+              value="{{ val.get('custo_alimentacao','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Impostos</label
+            ><input
+              type="text"
+              name="custo_imposto"
+              value="{{ val.get('custo_imposto','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Saúde</label
+            ><input
+              type="text"
+              name="custo_saude"
+              value="{{ val.get('custo_saude','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Contas (luz/água/internet)</label
+            ><input
+              type="text"
+              name="custo_contas"
+              value="{{ val.get('custo_contas','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Roupas</label
+            ><input
+              type="text"
+              name="custo_roupas"
+              value="{{ val.get('custo_roupas','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Educação</label
+            ><input
+              type="text"
+              name="custo_educacao"
+              value="{{ val.get('custo_educacao','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Transporte</label
+            ><input
+              type="text"
+              name="custo_transporte"
+              value="{{ val.get('custo_transporte','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Dívidas</label
+            ><input
+              type="text"
+              name="custo_dividas"
+              value="{{ val.get('custo_dividas','') }}"
+            />
+          </div>
+        </div>
+
+        <h3 style="margin-top: 10px">Gastos discricionários</h3>
+        <div class="grid-form">
+          <div class="field">
+            <label>Investimento</label
+            ><input
+              type="text"
+              name="gasto_invest"
+              value="{{ val.get('gasto_invest','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Lazer</label
+            ><input
+              type="text"
+              name="gasto_lazer"
+              value="{{ val.get('gasto_lazer','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Tecnologia</label
+            ><input
+              type="text"
+              name="gasto_tech"
+              value="{{ val.get('gasto_tech','') }}"
+            />
+          </div>
+          <div class="field">
+            <label>Luxos</label
+            ><input
+              type="text"
+              name="gasto_luxo"
+              value="{{ val.get('gasto_luxo','') }}"
+            />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" type="submit">Calcular ISE</button>
+          <a class="btn ghost" href="{{ url_for('calculadora_web') }}"
+            >Limpar</a
+          >
+        </div>
+      </form>
+
+      {% if res %}
+      <div class="card" style="margin-top: 12px">
+        <h3>Resultados</h3>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="label">Gasto base</div>
+            <div class="value">{{ res.fmt(res.gasto_base) }}</div>
+          </div>
+          <div class="stat">
+            <div class="label">Gastos discricionários</div>
+            <div class="value">{{ res.fmt(res.gasto_discr) }}</div>
+          </div>
+          <div class="stat">
+            <div class="label">Receita líquida (sobra)</div>
+            <div class="value">{{ res.fmt(res.liquido) }}</div>
+          </div>
+          <div class="stat">
+            <div class="label">% da receita em básicos</div>
+            <div class="value">
+              {{ '%.1f'|format(res.pct_base_sobre_receita) }}%
+            </div>
+          </div>
+          <div class="stat">
+            <div class="label">% da receita em discricionários</div>
+            <div class="value">
+              {{ '%.1f'|format(res.pct_discr_sobre_receita) }}%
+            </div>
+          </div>
+          <div class="stat">
+            <div class="label">Classificação</div>
+            {# escolhe a cor da badge #} {% set cls = res.classe %} {% set b =
+            'badge--muito-saudavel' if 'Muito' in cls else 'badge--saudavel' if
+            'saudável' in cls and 'Muito' not in cls else 'badge--medio' if
+            'médio' in cls else 'badge--arriscado' if 'arriscado' in cls else
+            'badge--problematico' if 'problemático' in cls else
+            'badge--perigoso' %}
+            <div class="value">
+              <span class="badge {{ b }}">{{ res.classe }}</span>
+            </div>
+          </div>
+        </div>
+
+        <hr style="margin: 12px 0; opacity: 0.2" />
+
+        <div class="columns">
+          <div class="card">
+            <h4>Distribuição dos gastos básicos (dentro do gasto base)</h4>
+            <ul class="metric-list">
+              {% for k, v in res.dist_base.items() %} {% set p =
+              '%.0f'|format(v) %}
+              <li class="metric">
+                <div class="name">{{ k }}</div>
+                <div>
+                  <div class="bar" style="--w: {{ p }}%;"></div>
+                  <div class="bar-val">{{ p }}%</div>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="card">
+            <h4>Percentual de cada básico sobre a receita</h4>
+            <ul class="metric-list">
+              {% for k, v in res.sobre_receita.items() %} {% set p =
+              '%.0f'|format(v) %}
+              <li class="metric">
+                <div class="name">{{ k }}</div>
+                <div>
+                  <div class="bar" style="--w: {{ p }}%;"></div>
+                  <div class="bar-val">{{ p }}% da renda</div>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 12px">
+          <h4>Alertas</h4>
+          <ul class="alertas">
+            {% for a in res.alertas %}
+            <li>{{ a }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

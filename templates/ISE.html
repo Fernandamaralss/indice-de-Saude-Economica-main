@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Índice de Saúde Econômica (ISE)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- MAPA -->
+      <div id="map"></div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <a href="/" class="btn-back">&larr; Voltar para início</a>
+
+        <h2>Índice de Saúde Econômica (ISE)</h2>
+
+        <!-- Filtros do mapa -->
+        <div id="filtros-ise">
+          <button data-mode="classe" class="active">Classe ISE</button>
+          <button data-mode="PercRendaGasto">% Renda Gasta</button>
+          <button data-mode="RendaTotal">Renda Total (R$)</button>
+          <button data-mode="DespesaTotal">Despesa Total (R$)</button>
+        </div>
+
+        <!-- KPIs -->
+        <div id="resumo-ise" class="cards">
+          <div class="card">
+            <div class="k">UF com maior % gasto</div>
+            <div id="k-top-pct" class="v">--</div>
+          </div>
+          <div class="card">
+            <div class="k">Média % renda gasta</div>
+            <div id="k-avg-pct" class="v">--</div>
+          </div>
+          <div class="card">
+            <div class="k">Maior renda (R$)</div>
+            <div id="k-top-renda" class="v">--</div>
+          </div>
+          <div class="card">
+            <div class="k">Maior despesa (R$)</div>
+            <div id="k-top-despesa" class="v">--</div>
+          </div>
+        </div>
+
+        <!-- Tabela Resumo -->
+        <h3>Resumo (ISE)</h3>
+        <table id="tbl_resumo">
+          <thead>
+            <tr>
+              <th>Estado</th>
+              <th>Renda</th>
+              <th>Despesa</th>
+              <th>% Renda Gasta</th>
+              <th>Classe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Os dados serão inseridos aqui via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="{{ url_for('static', filename='ise.js') }}?v=4"></script>
+  </body>
+</html>
